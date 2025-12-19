@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="ASCII"?>
+<organization:Organization xmlns:organization="http://documentation.bonitasoft.com/organization-xml-schema/1.1">
+  <customUserInfoDefinitions/>
+  <users>
+    <user userName="matespinetti">
+      <firstName>Mateo</firstName>
+      <lastName>Spinetti</lastName>
+      <personalData/>
+      <professionalData/>
+      <password encrypted="false">123456</password>
+      <customUserInfoValues/>
+    </user>
+    <user userName="luchowag">
+      <personalData/>
+      <professionalData/>
+      <password encrypted="false">123456</password>
+      <customUserInfoValues/>
+    </user>
+  </users>
+  <roles>
+    <role name="ProjectCreator">
+      <displayName>ProjectCreator</displayName>
+    </role>
+    <role name="ProjectCollaborator">
+      <displayName>ProjectCollaborator</displayName>
+    </role>
+    <role name="ProjectReviewer">
+      <displayName>ProjectReviewer</displayName>
+    </role>
+  </roles>
+  <groups>
+    <group name="Council">
+      <displayName>Council</displayName>
+    </group>
+    <group name="ONGs">
+      <displayName>ONGs</displayName>
+    </group>
+  </groups>
+  <memberships>
+    <membership>
+      <userName>matespinetti</userName>
+      <roleName>ProjectCreator</roleName>
+      <groupName>ONGs</groupName>
+    </membership>
+    <membership>
+      <userName>luchowag</userName>
+      <roleName>ProjectCollaborator</roleName>
+      <groupName>ONGs</groupName>
+    </membership>
+    <membership>
+      <userName>matespinetti</userName>
+      <roleName>ProjectCollaborator</roleName>
+      <groupName>ONGs</groupName>
+    </membership>
+    <membership>
+      <userName>matespinetti</userName>
+      <roleName>ProjectReviewer</roleName>
+      <groupName>ONGs</groupName>
+    </membership>
+    <membership>
+      <userName>matespinetti</userName>
+      <roleName>ProjectCreator</roleName>
+      <groupName>Council</groupName>
+    </membership>
+  </memberships>
+</organization:Organization>

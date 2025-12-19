@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<businessObjectModel xmlns="http://documentation.bonitasoft.com/bdm-xml-schema/1.0" modelVersion="1.0">
+    <businessObjects>
+        <businessObject qualifiedName="com.company.model.CoverageOffer">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.CoverageRequest" fetchType="LAZY" name="coverageRequest" nullable="true" collection="false"/>
+                <field type="STRING" length="255" name="offeringOng" nullable="true" collection="false"/>
+                <field type="STRING" length="255" name="status" nullable="true" collection="false"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.CoverageOfferItem">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.CoverageOffer" fetchType="LAZY" name="coverageOffer" nullable="false" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.CoverageRequestItem" fetchType="LAZY" name="requestItem" nullable="true" collection="false"/>
+                <field type="DOUBLE" length="255" name="offeredAmount" nullable="true" collection="false"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.CoverageRequest">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="true" collection="false"/>
+                <field type="STRING" length="255" name="status" nullable="true" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.Proyect" fetchType="LAZY" name="project" nullable="true" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.CoverageRequestItem" fetchType="LAZY" name="coverage_request_items" nullable="true" collection="true"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.CoverageRequestItem">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.CoverageRequest" fetchType="LAZY" name="coverage_request" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="resource_category" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="resource_type" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="unit" nullable="false" collection="false"/>
+                <field type="DOUBLE" length="255" name="required_amount" nullable="false" collection="false"/>
+                <field type="DOUBLE" length="255" name="accumulated_amount" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="status" nullable="false" collection="false"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.Ong">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="name" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="contact_email" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="location" nullable="true" collection="false"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.Proyect">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="name" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="objectives" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="location" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="description" nullable="true" collection="false"/>
+                <field type="OFFSETDATETIME" length="255" name="start_date" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="status" nullable="false" collection="false"/>
+                <relationField type="COMPOSITION" reference="com.company.model.Stage" fetchType="LAZY" name="stages" nullable="true" collection="true"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.Stage">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.Proyect" fetchType="LAZY" name="project" nullable="false" collection="false"/>
+                <field type="INTEGER" length="255" name="stage_number" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="name" nullable="false" collection="false"/>
+                <field type="STRING" length="255" name="description" nullable="false" collection="false"/>
+                <field type="OFFSETDATETIME" length="255" name="start_date" nullable="false" collection="false"/>
+                <field type="OFFSETDATETIME" length="255" name="end_date" nullable="false" collection="false"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+        <businessObject qualifiedName="com.company.model.Users">
+            <fields>
+                <field type="STRING" length="255" name="id" nullable="false" collection="false"/>
+                <relationField type="AGGREGATION" reference="com.company.model.Ong" fetchType="LAZY" name="ong" nullable="true" collection="false"/>
+                <field type="STRING" length="255" name="email" nullable="true" collection="false"/>
+                <field type="STRING" length="255" name="password" nullable="true" collection="false"/>
+                <field type="STRING" length="255" name="user_role" nullable="true" collection="false"/>
+            </fields>
+            <uniqueConstraints/>
+            <queries/>
+            <indexes/>
+        </businessObject>
+    </businessObjects>
+</businessObjectModel>
